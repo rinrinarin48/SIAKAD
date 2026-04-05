@@ -1,0 +1,62 @@
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum Role {
+  LECTURER
+  STUDENT
+}
+
+model User {
+  id               Int                @id @default(autoincrement())
+  role             Role
+  username         String             @unique
+  password         String
+  name             String
+  courseEnrollments CourseEnrollment[]
+}
+
+model Course {
+  id                Int                @id @default(autoincrement())
+  code              String             @unique
+  name              String
+  credits           Int
+  semester          Int
+  courseEnrollments CourseEnrollment[]
+  gradeWeights      GradeWeight[]
+}
+
+model CourseEnrollment {
+  id       Int    @id @default(autoincrement())
+  courseId Int
+  userId   Int
+  course   Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  user     User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([courseId, userId])
+}
+
+model GradeWeight {
+  id               Int            @id @default(autoincrement())
+  courseId         Int
+  componentName    String
+  weightPercentage Decimal
+  course           Course         @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  studentScores    StudentScore[]
+}
+
+model StudentScore {
+  id            Int         @id @default(autoincrement())
+  studentId     Int
+  courseId      Int
+  gradeWeightId Int
+  score         Decimal
+  gradeWeight   GradeWeight @relation(fields: [gradeWeightId], references: [id], onDelete: Cascade)
+
+  @@unique([studentId, courseId, gradeWeightId])
+}
