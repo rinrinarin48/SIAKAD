@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Courses - LearnEval</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="logo-circle" style="width: 32px; height: 32px; font-size: 1rem;">L</div>
+      LearnEval
+    </div>
+    <div class="text-sm font-bold mt-4 mb-2" style="color: var(--text-muted); font-size: 0.65rem; letter-spacing: 0.05em; padding: 0 0.5rem; text-transform: uppercase;">Menu</div>
+    <nav class="sidebar-nav">
+      <a href="student-dashboard.html" class="nav-item">Grade Report</a>
+      <a href="student-courses.html" class="nav-item active">My Courses</a>
+      <a href="student-settings.html" class="nav-item">Settings</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <a href="index.html" class="nav-item">
+        Sign Out
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="page-header mb-6">
+      <h2>My Enrolled Courses</h2>
+      <p>View the courses you are taking this semester.</p>
+    </div>
+
+    <div class="course-grid">
+      <!-- Course 1 -->
+      <div class="card course-card">
+        <div class="flex gap-2 items-center mb-4">
+          <div class="logo-circle" style="width: 40px; height: 40px; font-size: 1rem; background: var(--primary-light); color: var(--primary);">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+          </div>
+        </div>
+        <div class="flex gap-2 items-center mb-2">
+          <div class="badge m-0">CS301</div>
+          <span class="text-xs text-muted font-bold">3 SKS</span>
+        </div>
+        <h3 class="card-title font-bold mb-4">Web Programming</h3>
+        <div class="course-meta">
+          <div class="course-meta-item">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+            <span>Dr. John Doe</span>
+          </div>
+          <div class="course-meta-item">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            <span>Mon, Wed 10:00 - 11:30</span>
+          </div>
+        </div>
+        <div class="course-action">
+          <a href="student-dashboard.html?tab=rincian" class="link-primary">Lihat Rincian &rarr;</a>
+        </div>
+      </div>
+
+      <!-- Course 2 -->
+      <div class="card course-card">
+        <div class="flex gap-2 items-center mb-4">
+          <div class="logo-circle" style="width: 40px; height: 40px; font-size: 1rem; background: var(--primary-light); color: var(--primary);">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+          </div>
+        </div>
+        <div class="flex gap-2 items-center mb-2">
+          <div class="badge m-0">CS302</div>
+          <span class="text-xs text-muted font-bold">4 SKS</span>
+        </div>
+        <h3 class="card-title font-bold mb-4">Data Structures</h3>
+        <div class="course-meta">
+          <div class="course-meta-item">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+            <span>Prof. Alan Smith</span>
+          </div>
+          <div class="course-meta-item">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            <span>Tue, Thu 08:00 - 09:30</span>
+          </div>
+        </div>
+        <div class="course-action">
+          <a href="student-dashboard.html?tab=rincian" class="link-primary">Lihat Rincian &rarr;</a>
+        </div>
+      </div>
+
+      <!-- Course 3 -->
+      <div class="card course-card">
+         <div class="flex gap-2 items-center mb-4">
+          <div class="logo-circle" style="width: 40px; height: 40px; font-size: 1rem; background: var(--primary-light); color: var(--primary);">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+          </div>
+        </div>
+        <div class="flex gap-2 items-center mb-2">
+          <div class="badge m-0">CS401</div>
+          <span class="text-xs text-muted font-bold">3 SKS</span>
+        </div>
+        <h3 class="card-title font-bold mb-4">Software Engineering</h3>
+        <div class="course-meta">
+          <div class="course-meta-item">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+            <span>Dr. Jane Smith</span>
+          </div>
+          <div class="course-meta-item">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            <span>Fri 13:00 - 15:30</span>
+          </div>
+        </div>
+        <div class="course-action">
+          <a href="student-dashboard.html?tab=rincian" class="link-primary">Lihat Rincian &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

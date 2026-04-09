@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings - LearnEval</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="logo-circle" style="width: 32px; height: 32px; font-size: 1rem;">L</div>
+      LearnEval
+    </div>
+    <div class="text-sm font-bold mt-4 mb-2" style="color: var(--text-muted); font-size: 0.65rem; letter-spacing: 0.05em; padding: 0 0.5rem; text-transform: uppercase;">Menu</div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-item">Evaluation Dashboard</a>
+      <a href="courses.html" class="nav-item">My Courses</a>
+      <a href="settings.html" class="nav-item active">Settings</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <a href="index.html" class="nav-item">
+        Sign Out
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="page-header">
+      <h2>Settings</h2>
+      <p>Manage your profile and account preferences.</p>
+    </div>
+
+    <!-- Profile Information -->
+    <div class="card settings-form">
+      <div class="card-header border-b mb-4 pb-4">
+        <h3 class="card-title font-bold text-main" style="font-size: 1rem;">Profile Information</h3>
+      </div>
+      <p class="text-sm mb-6">Update your personal details here.</p>
+      
+      <div class="flex gap-2 w-full mb-6" style="gap: 1.5rem;">
+        <div class="form-group w-full mb-0">
+          <label class="form-label text-xs uppercase" style="color:var(--text-muted);">Full Name</label>
+          <input type="text" class="form-control" value="Dr. John Doe">
+        </div>
+        <div class="form-group w-full mb-0">
+          <label class="form-label text-xs uppercase" style="color:var(--text-muted);">Email Address</label>
+          <input type="email" class="form-control" value="john.doe@university.edu">
+        </div>
+      </div>
+      
+      <button class="btn btn-primary">Save Changes</button>
+    </div>
+
+    <!-- Notifications -->
+    <div class="card settings-form">
+      <div class="card-header border-b mb-4 pb-4">
+        <h3 class="card-title font-bold text-main" style="font-size: 1rem;">Notifications</h3>
+      </div>
+      <p class="text-sm mb-6">Manage how you receive alerts and updates.</p>
+      
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <div class="font-bold text-sm mb-1">Email Notifications</div>
+          <div class="text-xs text-muted">Receive updates when a student submits an assignment late.</div>
+        </div>
+        <label class="toggle-switch">
+          <input type="checkbox" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="flex items-center justify-between">
+        <div>
+          <div class="font-bold text-sm mb-1">System Alerts</div>
+          <div class="text-xs text-muted">Short notifications via browser popups or reports.</div>
+        </div>
+        <label class="toggle-switch">
+          <input type="checkbox" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+  </main>
+
+</body>
+</html>

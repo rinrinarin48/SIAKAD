@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings - LearnEval</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="logo-circle" style="width: 32px; height: 32px; font-size: 1rem;">L</div>
+      LearnEval
+    </div>
+    <div class="text-sm font-bold mt-4 mb-2" style="color: var(--text-muted); font-size: 0.65rem; letter-spacing: 0.05em; padding: 0 0.5rem; text-transform: uppercase;">Menu</div>
+    <nav class="sidebar-nav">
+      <a href="student-dashboard.html" class="nav-item">Grade Report</a>
+      <a href="student-courses.html" class="nav-item">My Courses</a>
+      <a href="student-settings.html" class="nav-item active">Settings</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <a href="index.html" class="nav-item">
+        Sign Out
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="page-header">
+      <h2>Settings</h2>
+      <p>Manage your student profile and preferences.</p>
+    </div>
+
+    <!-- Profile Information -->
+    <div class="card settings-form mb-6">
+      <div class="card-header border-b mb-4 pb-4">
+        <h3 class="card-title font-bold text-main" style="font-size: 1rem;">Profile Information</h3>
+      </div>
+      <p class="text-sm mb-6">Update your personal details here.</p>
+      
+      <div class="flex gap-2 w-full mb-4" style="gap: 1.5rem;">
+        <div class="form-group w-full mb-0">
+          <label class="form-label text-xs uppercase" style="color:var(--text-muted);">Full Name</label>
+          <input type="text" class="form-control" value="Alice Smith">
+        </div>
+        <div class="form-group w-full mb-0">
+          <label class="form-label text-xs uppercase" style="color:var(--text-muted);">Student ID (NIM)</label>
+          <input type="text" class="form-control" value="1012001" disabled style="background:#f1f5f9;">
+        </div>
+      </div>
+
+       <div class="form-group w-full mb-6">
+        <label class="form-label text-xs uppercase" style="color:var(--text-muted);">Email Address</label>
+        <input type="email" class="form-control" value="alice.smith@student.university.edu">
+      </div>
+      
+      <button class="btn btn-primary">Save Changes</button>
+    </div>
+
+    <!-- Account Security -->
+    <div class="card settings-form">
+      <div class="card-header border-b mb-4 pb-4">
+        <h3 class="card-title font-bold text-main" style="font-size: 1rem;">Account Security</h3>
+      </div>
+      <p class="text-sm mb-6">Manage your password and security settings.</p>
+
+      <div class="flex items-center justify-between">
+        <div>
+          <div class="font-bold text-sm mb-1">Two-Factor Authentication</div>
+          <div class="text-xs text-muted">Add an extra layer of security to your account.</div>
+        </div>
+        <label class="toggle-switch">
+          <input type="checkbox">
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grade Report - LearnEval</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="logo-circle" style="width: 32px; height: 32px; font-size: 1rem;">L</div>
+      LearnEval
+    </div>
+    <div class="text-sm font-bold mt-4 mb-2" style="color: var(--text-muted); font-size: 0.65rem; letter-spacing: 0.05em; padding: 0 0.5rem; text-transform: uppercase;">Menu</div>
+    <nav class="sidebar-nav">
+      <a href="student-dashboard.html" class="nav-item active">Grade Report</a>
+      <a href="student-courses.html" class="nav-item">My Courses</a>
+      <a href="student-settings.html" class="nav-item">Settings</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <a href="index.html" class="nav-item">
+        Sign Out
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="page-header mb-4">
+      <h2>Grade Report</h2>
+      <p>Welcome back, Alice Smith (1012001). Here is your academic performance overview.</p>
+    </div>
+
+    <!-- Inner Tabs -->
+    <div class="inner-tabs mb-6" style="display: flex; gap: 1.5rem; border-bottom: 2px solid var(--border-color);">
+      <div id="tab-kartu" class="inner-tab active" onclick="switchDashboardTab('kartu')" style="padding-bottom: 0.5rem; cursor: pointer; font-weight: 600; color: var(--primary); border-bottom: 2px solid var(--primary); margin-bottom: -2px; display: flex; align-items: center; gap: 0.5rem;">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+        Kartu Hasil Studi
+      </div>
+      <div id="tab-rincian" class="inner-tab" onclick="switchDashboardTab('rincian')" style="padding-bottom: 0.5rem; cursor: pointer; font-weight: 500; color: var(--text-muted); display: flex; align-items: center; gap: 0.5rem;">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M16 8v8m-4-5v5m-4-2v2m-2 4h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+        Rincian Persentase & Nilai
+      </div>
+    </div>
+
+    <!-- KARTU HASIL STUDI SECTION -->
+    <div id="section-kartu">
+      <!-- Actions -->
+      <div class="flex gap-2 mb-6">
+        <button class="btn btn-outline text-sm" onclick="window.print()">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+          Cetak Hasil Studi (PDF)
+        </button>
+        <button class="btn btn-outline text-sm" onclick="exportStudentToExcel()">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+          Export ke Excel
+        </button>
+        <button class="btn btn-outline text-sm">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+          Riwayat Penarikan KRS
+        </button>
+      </div>
+
+      <!-- Student Grades Table -->
+      <div class="card p-0" style="padding: 0; overflow: hidden;">
+        <div class="table-wrapper">
+          <table class="table">
+            <thead>
+              <tr>
+                <th style="width: 50px;">No</th>
+                <th>Kode Mata Kuliah</th>
+                <th>Nama Mata Kuliah</th>
+                <th>SKS</th>
+                <th>Nilai</th>
+                <th>SKS x Nilai</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="text-muted">1</td>
+                <td class="font-bold">SI0065M202</td>
+                <td>MOBILE PROGRAMMING</td>
+                <td>3</td>
+                <td class="font-bold">A</td>
+                <td>12</td>
+              </tr>
+              <tr>
+                <td class="text-muted">2</td>
+                <td class="font-bold">SI0083T002</td>
+                <td>BAHASA INGGRIS LANJUT</td>
+                <td>3</td>
+                <td class="font-bold">B+</td>
+                <td>10.5</td>
+              </tr>
+              <tr>
+                <td class="text-muted">3</td>
+                <td class="font-bold">SI0095T002</td>
+                <td>PANCASILA</td>
+                <td>2</td>
+                <td class="font-bold">A</td>
+                <td>8</td>
+              </tr>
+              <tr>
+                <td class="text-muted">4</td>
+                <td class="font-bold">SI0063T000</td>
+                <td>SKRIPSI</td>
+                <td>6</td>
+                <td class="font-bold">A</td>
+                <td>24</td>
+              </tr>
+              <tr>
+                <td class="text-muted">5</td>
+                <td class="font-bold">SI0061M100</td>
+                <td>STATISTICS</td>
+                <td>3</td>
+                <td class="font-bold">A</td>
+                <td>12</td>
+              </tr>
+              <tr>
+                <td class="text-muted">6</td>
+                <td class="font-bold">SI0096M202</td>
+                <td>NUMERICAL METHODS</td>
+                <td>3</td>
+                <td class="font-bold">B</td>
+                <td>9</td>
+              </tr>
+              <tr>
+                <td class="text-muted">7</td>
+                <td class="font-bold">SI0031M104</td>
+                <td>DATA STRUCTURES</td>
+                <td>3</td>
+                <td class="font-bold">A</td>
+                <td>12</td>
+              </tr>
+              <tr>
+                <td class="text-muted">8</td>
+                <td class="font-bold">SI0032M106</td>
+                <td>COMPUTER SYSTEM</td>
+                <td>3</td>
+                <td class="font-bold">B+</td>
+                <td>10.5</td>
+              </tr>
+              <tr>
+                <td class="text-muted">9</td>
+                <td class="font-bold">SI0033P106</td>
+                <td>DATA STRUCTURES PRAKTIKUM</td>
+                <td>1</td>
+                <td class="font-bold">A</td>
+                <td>4</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- RINCIAN SECTION -->
+    <div id="section-rincian" style="display: none;">
+      
+      <!-- Info Alert -->
+      <div class="mb-6 flex gap-2 items-start" style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: var(--radius-md); padding: 1rem; color: #1e3a8a;">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="20" height="20" style="margin-top:2px; flex-shrink: 0;"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+        <div>
+          <div class="font-bold" style="color: #2563eb; font-size: 0.875rem;">Viewing breakdown for Mobile Programming</div>
+          <div class="text-xs mt-1" style="color: #60a5fa;">Select a different course from the Kartu Hasil Studi to view its specific breakdown.</div>
+        </div>
+      </div>
+
+      <!-- Grade Summary Card -->
+      <div class="card mb-6 flex items-center justify-between" style="background: linear-gradient(to right, #f8fafc, #ffffff);">
+        <div class="flex items-center gap-6">
+          <div class="flex items-center justify-center font-bold" style="width: 80px; height: 80px; background: #d1fae5; color: var(--primary); font-size: 2.5rem; border-radius: var(--radius-md);">
+            A
+          </div>
+          <div>
+            <div class="text-xs font-bold" style="color: var(--primary); letter-spacing: 0.05em; text-transform: uppercase;">Final Subject Grade</div>
+            <div style="font-size: 2.5rem; font-weight: 700;">89.45<span class="text-muted" style="font-size: 1.25rem;">/100</span></div>
+          </div>
+        </div>
+
+        <div class="flex gap-8" style="padding-right: 2rem;">
+          <div style="text-align: center;">
+            <div class="text-xs text-muted font-bold mb-1 uppercase">Assignments</div>
+            <div style="font-size: 1.5rem; font-weight: 700;">87.5</div>
+          </div>
+          <div style="text-align: center;">
+            <div class="text-xs text-muted font-bold mb-1 uppercase">UTS</div>
+            <div style="font-size: 1.5rem; font-weight: 700;">88</div>
+          </div>
+          <div style="text-align: center;">
+            <div class="text-xs text-muted font-bold mb-1 uppercase">UAS</div>
+            <div style="font-size: 1.5rem; font-weight: 700;">92</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Breakdown Table -->
+      <div class="card p-0" style="padding: 0; overflow: hidden;">
+        <table class="table" style="width: 100%;">
+          <thead style="background: #f8fafc;">
+            <tr>
+              <th style="padding-left: 1.5rem;">Component</th>
+              <th style="text-align: right;">Weight</th>
+              <th style="text-align: right;">Score</th>
+              <th style="text-align: right; padding-right: 1.5rem; color: var(--primary);">Weighted</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="padding-left: 1.5rem;">
+                <div class="flex items-center gap-3">
+                  <div class="flex items-center justify-center" style="width: 32px; height: 32px; background: #e0e7ff; color: #4f46e5; border-radius: var(--radius-md);">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                  </div>
+                  <div>
+                    <div class="font-bold" style="color: var(--text-main);">Assignments (Average)</div>
+                    <div class="text-xs text-muted">Tugas 1: 85, Tugas 2: 90</div>
+                  </div>
+                </div>
+              </td>
+              <td style="text-align: right; color: var(--text-muted);">30%</td>
+              <td style="text-align: right; font-weight: 700;">87.50</td>
+              <td style="text-align: right; font-weight: 700; color: var(--primary); padding-right: 1.5rem;">26.25</td>
+            </tr>
+            <tr>
+              <td style="padding-left: 1.5rem;">
+                <div class="flex items-center gap-3">
+                  <div class="flex items-center justify-center" style="width: 32px; height: 32px; background: #ffedd5; color: #ea580c; border-radius: var(--radius-md);">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                  </div>
+                  <div>
+                    <div class="font-bold" style="color: var(--text-main);">Ujian Tengah Semester (UTS)</div>
+                    <div class="text-xs text-muted">Mid-term evaluation</div>
+                  </div>
+                </div>
+              </td>
+              <td style="text-align: right; color: var(--text-muted);">30%</td>
+              <td style="text-align: right; font-weight: 700;">88</td>
+              <td style="text-align: right; font-weight: 700; color: var(--primary); padding-right: 1.5rem;">26.40</td>
+            </tr>
+            <tr>
+              <td style="padding-left: 1.5rem; border-bottom: none;">
+                <div class="flex items-center gap-3">
+                  <div class="flex items-center justify-center" style="width: 32px; height: 32px; background: #ffe4e6; color: #e11d48; border-radius: var(--radius-md);">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                  </div>
+                  <div>
+                    <div class="font-bold" style="color: var(--text-main);">Ujian Akhir Semester (UAS)</div>
+                    <div class="text-xs text-muted">Final evaluation</div>
+                  </div>
+                </div>
+              </td>
+              <td style="text-align: right; color: var(--text-muted); border-bottom: none;">40%</td>
+              <td style="text-align: right; font-weight: 700; border-bottom: none;">92</td>
+              <td style="text-align: right; font-weight: 700; color: var(--primary); padding-right: 1.5rem; border-bottom: none;">36.80</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

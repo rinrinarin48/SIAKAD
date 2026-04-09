@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - LearnEval</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-layout">
+
+  <div class="auth-card">
+    <div class="auth-header">
+      <div class="logo-circle">L</div>
+      <h2>Welcome Back</h2>
+      <p>Sign in to access your learning evaluation system.</p>
+    </div>
+
+    <!-- Role Tabs -->
+    <div class="role-tabs">
+      <div class="role-tab active" id="tab-lecturer" data-role="lecturer" onclick="selectRole('lecturer')">
+        Lecturer
+      </div>
+      <div class="role-tab" id="tab-student" data-role="student" onclick="selectRole('student')">
+        Student
+      </div>
+    </div>
+
+    <!-- Login Form -->
+    <form onsubmit="handleLogin(event)">
+      <div class="form-group">
+        <label class="form-label">Username</label>
+        <input type="text" id="login-username" class="form-control" placeholder="enter your username" required>
+      </div>
+
+      <div class="form-group mb-6">
+        <div class="flex justify-between mb-1">
+          <label class="form-label mb-0">Password</label>
+          <a href="#" class="text-sm link-primary">Forgot password?</a>
+        </div>
+        <input type="password" id="login-password" class="form-control" placeholder="enter your password" required>
+      </div>
+
+      <div id="login-error" class="text-sm mb-4" style="color: #ef4444; display: none; text-align: center;"></div>
+
+      <button type="submit" id="login-btn" class="btn btn-primary w-full">Sign In</button>
+    </form>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

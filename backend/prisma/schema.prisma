@@ -1,62 +1,66 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
 datasource db {
   provider = "mysql"
   url      = env("DATABASE_URL")
 }
 
-generator client {
-  provider = "prisma-client-js"
-}
-
-enum Role {
-  LECTURER
-  STUDENT
-}
-
-model User {
+model course {
   id               Int                @id @default(autoincrement())
-  role             Role
-  username         String             @unique
-  password         String
+  code             String             @unique(map: "Course_code_key")
   name             String
-  courseEnrollments CourseEnrollment[]
+  credits          Int
+  semester         Int
+  courseenrollment courseenrollment[]
+  gradeweight      gradeweight[]
 }
 
-model Course {
-  id                Int                @id @default(autoincrement())
-  code              String             @unique
-  name              String
-  credits           Int
-  semester          Int
-  courseEnrollments CourseEnrollment[]
-  gradeWeights      GradeWeight[]
-}
-
-model CourseEnrollment {
+model courseenrollment {
   id       Int    @id @default(autoincrement())
   courseId Int
   userId   Int
-  course   Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
-  user     User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course   course @relation(fields: [courseId], references: [id], onDelete: Cascade, map: "CourseEnrollment_courseId_fkey")
+  user     user   @relation(fields: [userId], references: [id], onDelete: Cascade, map: "CourseEnrollment_userId_fkey")
 
-  @@unique([courseId, userId])
+  @@unique([courseId, userId], map: "CourseEnrollment_courseId_userId_key")
+  @@index([userId], map: "CourseEnrollment_userId_fkey")
 }
 
-model GradeWeight {
+model gradeweight {
   id               Int            @id @default(autoincrement())
   courseId         Int
   componentName    String
   weightPercentage Decimal
-  course           Course         @relation(fields: [courseId], references: [id], onDelete: Cascade)
-  studentScores    StudentScore[]
+  course           course         @relation(fields: [courseId], references: [id], onDelete: Cascade, map: "GradeWeight_courseId_fkey")
+  studentscore     studentscore[]
+
+  @@index([courseId], map: "GradeWeight_courseId_fkey")
 }
 
-model StudentScore {
+model studentscore {
   id            Int         @id @default(autoincrement())
   studentId     Int
   courseId      Int
   gradeWeightId Int
   score         Decimal
-  gradeWeight   GradeWeight @relation(fields: [gradeWeightId], references: [id], onDelete: Cascade)
+  gradeweight   gradeweight @relation(fields: [gradeWeightId], references: [id], onDelete: Cascade, map: "StudentScore_gradeWeightId_fkey")
 
-  @@unique([studentId, courseId, gradeWeightId])
+  @@unique([studentId, courseId, gradeWeightId], map: "StudentScore_studentId_courseId_gradeWeightId_key")
+  @@index([gradeWeightId], map: "StudentScore_gradeWeightId_fkey")
+}
+
+model user {
+  id               Int                @id @default(autoincrement())
+  role             user_role
+  username         String             @unique(map: "User_username_key")
+  password         String
+  name             String
+  courseenrollment courseenrollment[]
+}
+
+enum user_role {
+  LECTURER
+  STUDENT
 }

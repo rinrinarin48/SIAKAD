@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Evaluation Dashboard - LearnEval</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="logo-circle" style="width: 32px; height: 32px; font-size: 1rem;">L</div>
+      LearnEval
+    </div>
+    <div class="text-sm font-bold mt-4 mb-2" style="color: var(--text-muted); font-size: 0.65rem; letter-spacing: 0.05em; padding: 0 0.5rem; text-transform: uppercase;">Menu</div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-item active">Evaluation Dashboard</a>
+      <a href="courses.html" class="nav-item">My Courses</a>
+      <a href="settings.html" class="nav-item">Settings</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <a href="index.html" class="nav-item">
+        Sign Out
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="page-header">
+      <h2>Evaluation Dashboard</h2>
+      <p>Manage student grades and evaluation configuration for <strong class="text-primary">Mobile Programming</strong></p>
+    </div>
+
+    <!-- Grading Configuration -->
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title">Grading Configuration</h3>
+        <button class="btn btn-outline" onclick="addAssignmentColumn()">+ Add Assignment Column</button>
+      </div>
+      <div class="config-grid">
+        <div class="config-item">
+          <label>Assessments (%)</label>
+          <input type="number" id="weight-assessments" class="config-input" value="30">
+        </div>
+        <div class="config-item">
+          <label>UTS (%)</label>
+          <input type="number" id="weight-mid" class="config-input" value="30">
+        </div>
+        <div class="config-item">
+          <label>UAS (%)</label>
+          <input type="number" id="weight-final" class="config-input" value="40">
+        </div>
+      </div>
+      <p id="total-weight-text" class="text-sm mt-4 text-success font-bold">• Total weight must be 100%</p>
+    </div>
+
+    <!-- Student Roster & Grades -->
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title">Student Roster & Grades</h3>
+        <button class="btn btn-primary" onclick="exportToExcel()">Export to Excel</button>
+      </div>
+      <div class="table-wrapper">
+        <table class="table" id="grades-table">
+          <thead id="grades-thead">
+            <tr>
+              <th>NIM & Name</th>
+              <th>Assignment 1</th>
+              <th>Assignment 2</th>
+              <th id="th-avg">Avg Score</th>
+              <th>UTS</th>
+              <th>UAS</th>
+              <th>Final Score</th>
+            </tr>
+          </thead>
+          <tbody id="grades-tbody">
+            <tr>
+              <td>
+                <div class="font-bold text-main">1012001</div>
+                <div class="text-sm text-muted">Alice Smith</div>
+              </td>
+              <td><input type="number" class="score-input assign-score" value="85" oninput="calculateGrades()"></td>
+              <td><input type="number" class="score-input assign-score" value="90" oninput="calculateGrades()"></td>
+              <td class="avg-score-td font-bold text-primary"><span class="avg-score">87.50</span></td>
+              <td><input type="number" class="score-input mid-score" value="88" oninput="calculateGrades()"></td>
+              <td><input type="number" class="score-input final-score" value="92" oninput="calculateGrades()"></td>
+              <td class="font-bold text-success"><span class="final-score-text">89.45</span></td>
+            </tr>
+            <tr>
+              <td>
+                <div class="font-bold text-main">1012002</div>
+                <div class="text-sm text-muted">Bob Williams</div>
+              </td>
+              <td><input type="number" class="score-input assign-score" value="70" oninput="calculateGrades()"></td>
+              <td><input type="number" class="score-input assign-score" value="75" oninput="calculateGrades()"></td>
+              <td class="avg-score-td font-bold text-primary"><span class="avg-score">72.50</span></td>
+              <td><input type="number" class="score-input mid-score" value="78" oninput="calculateGrades()"></td>
+              <td><input type="number" class="score-input final-score" value="80" oninput="calculateGrades()"></td>
+              <td class="font-bold text-success"><span class="final-score-text">77.15</span></td>
+            </tr>
+            <tr>
+              <td>
+                <div class="font-bold text-main">1012003</div>
+                <div class="text-sm text-muted">Charlie Davis</div>
+              </td>
+              <td><input type="number" class="score-input assign-score" value="95" oninput="calculateGrades()"></td>
+              <td><input type="number" class="score-input assign-score" value="98" oninput="calculateGrades()"></td>
+              <td class="avg-score-td font-bold text-primary"><span class="avg-score">96.50</span></td>
+              <td><input type="number" class="score-input mid-score" value="90" oninput="calculateGrades()"></td>
+              <td><input type="number" class="score-input final-score" value="95" oninput="calculateGrades()"></td>
+              <td class="font-bold text-success"><span class="final-score-text">93.95</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

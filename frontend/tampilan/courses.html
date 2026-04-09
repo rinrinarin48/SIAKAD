@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Courses - LearnEval</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="logo-circle" style="width: 32px; height: 32px; font-size: 1rem;">L</div>
+      LearnEval
+    </div>
+    <div class="text-sm font-bold mt-4 mb-2" style="color: var(--text-muted); font-size: 0.65rem; letter-spacing: 0.05em; padding: 0 0.5rem; text-transform: uppercase;">Menu</div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-item">Evaluation Dashboard</a>
+      <a href="courses.html" class="nav-item active">My Courses</a>
+      <a href="settings.html" class="nav-item">Settings</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <a href="index.html" class="nav-item">
+        Sign Out
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="page-header">
+      <h2>My Courses</h2>
+      <p>Manage the courses you are currently teaching.</p>
+    </div>
+
+    <div class="course-grid">
+      <!-- Course 1 -->
+      <div class="card course-card">
+        <div class="badge">CS301</div>
+        <h3 class="card-title font-bold mb-2">Web Programming</h3>
+        <div class="course-meta">
+          <div class="course-meta-item">
+            <span>45 students enrolled</span>
+          </div>
+          <div class="course-meta-item">
+            <span>Mon, Wed 10:00 - 11:30</span>
+          </div>
+        </div>
+        <div class="course-action">
+          <a href="dashboard.html" class="link-primary">Kelola Nilai Masuk &rarr;</a>
+        </div>
+      </div>
+
+      <!-- Course 2 -->
+      <div class="card course-card">
+        <div class="badge">CS302</div>
+        <h3 class="card-title font-bold mb-2">Data Structures</h3>
+        <div class="course-meta">
+          <div class="course-meta-item">
+            <span>60 students enrolled</span>
+          </div>
+          <div class="course-meta-item">
+            <span>Tue, Thu 08:00 - 09:30</span>
+          </div>
+        </div>
+        <div class="course-action">
+          <a href="dashboard.html" class="link-primary">Kelola Nilai Masuk &rarr;</a>
+        </div>
+      </div>
+
+      <!-- Course 3 -->
+      <div class="card course-card">
+        <div class="badge">CS401</div>
+        <h3 class="card-title font-bold mb-2">Software Engineering</h3>
+        <div class="course-meta">
+          <div class="course-meta-item">
+            <span>38 students enrolled</span>
+          </div>
+          <div class="course-meta-item">
+            <span>Fri 13:00 - 15:30</span>
+          </div>
+        </div>
+        <div class="course-action">
+          <a href="dashboard.html" class="link-primary">Kelola Nilai Masuk &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+</body>
+</html>
